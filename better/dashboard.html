@@ -20,6 +20,75 @@
 
     <!-- Main CSS File -->
     <link rel="stylesheet" href="assets/css/style.min.css">
+    <style>
+        .todo-card {
+            margin-top: 2rem;
+        }
+
+        .todo-form {
+            display: flex;
+            gap: .75rem;
+            margin-bottom: 1rem;
+        }
+
+        .todo-form .form-control {
+            height: 42px;
+        }
+
+        .todo-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .todo-item {
+            align-items: center;
+            border-bottom: 1px solid #f1f1f1;
+            display: flex;
+            gap: .75rem;
+            padding: .85rem 0;
+        }
+
+        .todo-item:last-child {
+            border-bottom: 0;
+        }
+
+        .todo-item.is-complete .todo-title {
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .todo-title {
+            flex: 1;
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .todo-empty {
+            color: #777;
+            margin: 0;
+            padding: 1rem 0;
+        }
+
+        .todo-actions {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 575px) {
+            .todo-form {
+                flex-direction: column;
+            }
+
+            .todo-form .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="page-wrapper">
@@ -316,6 +385,27 @@
                                 </div>
                             </div><!-- End .card-body -->
                         </div><!-- End .card -->
+
+                        <div class="card todo-card" id="todoListApp">
+                            <div class="card-header">
+                                Todo List
+                            </div><!-- End .card-header -->
+
+                            <div class="card-body">
+                                <form class="todo-form" id="todoForm">
+                                    <input type="text" class="form-control" id="todoInput" placeholder="Add a new task" autocomplete="off" required>
+                                    <button type="submit" class="btn btn-primary">Add Task</button>
+                                </form>
+
+                                <p class="todo-empty" id="todoEmpty">No tasks yet. Add your first task above.</p>
+                                <ul class="todo-list" id="todoList"></ul>
+
+                                <div class="todo-actions">
+                                    <span id="todoSummary">0 tasks</span>
+                                    <button type="button" class="btn btn-outline-secondary" id="clearCompleted">Clear Completed</button>
+                                </div>
+                            </div><!-- End .card-body -->
+                        </div><!-- End .card -->
                     </div><!-- End .col-lg-9 -->
 
                     <aside class="sidebar col-lg-3">
@@ -333,6 +423,7 @@
                                 <li><a href="#">My Tags</a></li>
                                 <li><a href="#">My Wishlist</a></li>
                                 <li><a href="#">My Applications</a></li>
+                                <li><a href="#todoListApp">Todo List</a></li>
                                 <li><a href="#">Newsletter Subscriptions</a></li>
                                 <li><a href="#">My Downloadable Products</a></li>
                             </ul>
@@ -526,6 +617,7 @@
 
     <!-- Main JS File -->
     <script src="assets/js/main.min.js"></script>
+    <script src="assets/js/todo-list.js"></script>
 </body>
 
 </html>
